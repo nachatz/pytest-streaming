@@ -903,6 +903,15 @@ wheels = [
 ]
 
 [[package]]
+name = "nats-py"
+version = "2.17.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/ad/81/bb848a2b1a78e65be0a1127c6b3554fb3dffd9106111a21f7a466ef032a6/nats_py-2.17.0.tar.gz", hash = "sha256:d231b0915567777e283b3553dbe6b35df450c9ffaba65c8a6ca11e6a622bcc07", size = 83960, upload-time = "2026-11-17T14:09:21.97Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b4/5a/dbc821dce27cf8f322f36fc99ad2b5c61d37f0b6a96604077aae892ccffb/nats_py-2.17.0-py3-none-any.whl", hash = "sha256:fc7d01f68957462220d6bdce310cad1707eeb5fbd369903d84217b18ea341c0e", size = 97786, upload-time = "2026-11-17T14:09:20.486Z" },
+]
+
+[[package]]
 name = "opentelemetry-api"
 version = "1.45.2"
 source = { registry = "https://pypi.org/simple" }
@@ -1365,6 +1374,7 @@ source = { editable = "." }
 dependencies = [
     { name = "google-cloud-pubsub" },
     { name = "httpx" },
+    { name = "nats-py" },
     { name = "pulsar-client" },
     { name = "pytest" },
     { name = "types-protobuf" },
@@ -1393,6 +1403,7 @@ dev = [
 requires-dist = [
     { name = "google-cloud-pubsub", specifier = ">=2.29.0" },
     { name = "httpx", specifier = ">=0.28.1" },
+    { name = "nats-py", specifier = ">=2.9.0" },
     { name = "pulsar-client", specifier = ">=3.9.0" },
     { name = "pytest", specifier = ">=8.3.5" },
     { name = "types-protobuf", specifier = ">=5.29.1.20250315" },

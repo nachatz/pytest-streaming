@@ -14,3 +14,8 @@ services:
     - PULSAR_STANDALONE_ENABLED=true
     - allowAutoTopicCreation=true
     command: [bin/pulsar, standalone]
+  nats:
+    image: nats:2.15
+    container_name: nats
+    ports: ['4222:4222']
+    command: [-js]
