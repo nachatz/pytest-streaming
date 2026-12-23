@@ -70,7 +70,11 @@ class PubsubMarker(BaseMarker):
     def delete_after(self) -> bool:
         if not self.marker:
             raise ValueError("Marker (pubsub) is not set")  # pragma: no cover
-        return self.marker.kwargs.get(PubsubMarkerParams.DELETE_AFTER.root(), self._delete_after)
+
+        delete_after = self.marker.kwargs.get(PubsubMarkerParams.DELETE_AFTER.root(), self._delete_after)
+        if not isinstance(delete_after, bool):
+            raise ValueError("Invalid specification for delete_after (bool)")
+        return delete_after
 
     @property
     def project_id(self) -> str:
