@@ -1,6 +1,6 @@
 # PyTest Streaming
 
-pytest-streaming is a PyTest plugin designed to simplify and automate the setup and teardown of streaming infrastructure for tests. It provides seamless integration for Google Pub/Sub, Apache Pulsar, Apache Kafka [WIP], and Nats [WIP] allowing you to create topics and subscriptions on demand, either globally or per test, using configuration or markers.
+pytest-streaming is a PyTest plugin designed to simplify and automate the setup and teardown of streaming infrastructure for tests. It provides seamless integration for Google Pub/Sub, Apache Pulsar, Apache Kafka [WIP], and NATS JetStream, allowing you to create topics and subscriptions on demand, either globally or per test, using configuration or markers.
 
 &#160;
 
@@ -27,7 +27,7 @@ It's generally recommended to bootstrap global topics for integration tests (to 
 1. [Apache Pulsar](https://pulsar.apache.org/)
 2. [Google PubSub](https://cloud.google.com/pubsub)
 3. [[Coming soon] Kafka](https://kafka.apache.org/)
-4. [[Coming soon] Nats](https://nats.io/)
+4. [NATS](https://nats.io/)
 5. [[Coming soon] Kinesis](https://aws.amazon.com/kinesis/)
 
 &#160;
