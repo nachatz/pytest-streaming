@@ -23,6 +23,7 @@ The following parameters are supported by the `pubsub` marker:
 ```python
 import pytest
 
+
 @pytest.mark.pubsub(topics=["test-topic-1", "test-topic-2"])
 class TestPubsub:
     def test_topic_creation(self):
@@ -33,6 +34,7 @@ class TestPubsub:
 ```python
 import pytest
 
+
 @pytest.mark.pubsub(topics=["test-topic-1", "test-topic-2"], delete_after=True)
 class TestPubsub:
     def test_topic_creation(self):
@@ -42,6 +44,7 @@ class TestPubsub:
 
 ```python
 import pytest
+
 
 @pytest.mark.pubsub(topics=["test-topic-1", "test-topic-2"], delete_after=True, project_id="my-gcp-project")
 class TestPubsub:

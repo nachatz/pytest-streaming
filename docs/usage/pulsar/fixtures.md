@@ -20,6 +20,7 @@ Yields a `PulsarMarker` object, which encapsulates all marker-based configuratio
 ```python
 from streaming.pulsar.markers import PulsarMarker
 
+
 @pytest.mark.pulsar(topics=["topic-a", "topic-b"])
 def test_pulsar_topics(streaming_pulsar_marker: PulsarMarker):
     assert streaming_pulsar_marker.topics == ["topic-a", "topic-b"]
@@ -35,6 +36,7 @@ Yields a raw Pulsar client, configured using the service URL from the current ma
 
 ```python
 from pulsar import Client
+
 
 @pytest.mark.pulsar(topics=["topic-a"])
 def test_pulsar_client(streaming_pulsar_client: Client):
@@ -52,6 +54,7 @@ Yields an async Pulsar client, configured using the service URL from the current
 ```python
 from pulsar.asyncio import Client as AsyncClient
 
+
 @pytest.mark.pulsar(topics=["topic-a"])
 async def test_async_pulsar_client(async_streaming_pulsar_client: AsyncClient):
     assert isinstance(async_streaming_pulsar_client, AsyncClient)
@@ -67,6 +70,7 @@ Yields a Pulsar consumer, subscribed to the topics specified in the marker. Each
 
 ```python
 from pulsar import Consumer
+
 
 @pytest.mark.pulsar(topics=["topic-a"])
 def test_pulsar_consumer(streaming_pulsar_consumer: Consumer):
@@ -85,6 +89,7 @@ Yields an async Pulsar consumer, subscribed to the topics specified in the marke
 ```python
 from pulsar.asyncio import Consumer as AsyncConsumer
 
+
 @pytest.mark.pulsar(topics=["topic-a"])
 async def test_async_pulsar_consumer(async_streaming_pulsar_consumer: AsyncConsumer):
     print(async_streaming_pulsar_consumer.subscription_name)
@@ -101,6 +106,7 @@ Yields a dictionary mapping topic names to Pulsar producer instances, one for ea
 
 ```python
 from pulsar import Producer
+
 
 @pytest.mark.pulsar(topics=["topic-a", "topic-b"])
 def test_pulsar_producers(streaming_pulsar_producers: dict[str, Producer]):
@@ -122,6 +128,7 @@ Yields a dictionary mapping topic names to async Pulsar producer instances, one 
 
 ```python
 from pulsar.asyncio import Producer as AsyncProducer
+
 
 @pytest.mark.pulsar(topics=["topic-a", "topic-b"])
 async def test_async_pulsar_producers(async_streaming_pulsar_producers: dict[str, AsyncProducer]):
@@ -156,11 +163,11 @@ If you're using these as objects in your codebase, you can simply mock them in-p
 ```python
 @pytest.mark.pulsar(topics=[PulsarTopicName.FIXTURE_MARKER_TOPIC_TWO])
 def test_pulsar_producers_fixture(
-    self, 
-    streaming_pulsar_producers: dict[str, Producer], 
+    self,
+    streaming_pulsar_producers: dict[str, Producer],
     streaming_pulsar_consumer: Consumer,
     your_client: MyCustomProducer,
-    mocker: MockerFixture # from pytest
+    mocker: MockerFixture,  # from pytest
 ) -> None:
     mocker.patch.object(your_client, "producer", new=pulsar_producer)
 ```
