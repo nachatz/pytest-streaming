@@ -41,7 +41,7 @@ def streaming_pulsar_marker(request: FixtureRequest, pytestconfig: Config) -> Pu
 
 
 @pytest.fixture
-def streaming_pulsar_client(streaming_pulsar_marker: PulsarMarker) -> Generator[Client, None]:
+def streaming_pulsar_client(streaming_pulsar_marker: PulsarMarker) -> Generator[Client, None, None]:
     """Raw pulsar client using the service url configured for the given test.
 
     Does all of the necessary cleanup for you after the test concludes.
@@ -95,7 +95,7 @@ async def async_streaming_pulsar_client(streaming_pulsar_marker: PulsarMarker) -
 @pytest.fixture
 def streaming_pulsar_consumer(
     streaming_pulsar_client: Client, streaming_pulsar_marker: PulsarMarker
-) -> Generator[Consumer, None]:
+) -> Generator[Consumer, None, None]:
     """Raw pulsar consumer using the topics configured for the given test. Yields a unique subscription name each time.
 
     Does all of the necessary cleanup for you after the test concludes.
@@ -157,7 +157,7 @@ async def async_streaming_pulsar_consumer(
 @pytest.fixture
 def streaming_pulsar_producers(
     streaming_pulsar_client: Client, streaming_pulsar_marker: PulsarMarker
-) -> Generator[dict[str, Producer], None]:
+) -> Generator[dict[str, Producer], None, None]:
     """Raw pulsar producer using the topics configured for the given test.
 
     Does all of the necessary cleanup for you after the test concludes.
