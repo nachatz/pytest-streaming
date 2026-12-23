@@ -9,6 +9,8 @@ from pytest import Parser
 from pytest import Session
 
 from pytest_streaming.abstracts.markers import BaseMarker
+from pytest_streaming.nats.markers import NATSMarker
+from pytest_streaming.nats.plugin import nats_addoption
 from pytest_streaming.pubsub.markers import PubsubMarker
 from pytest_streaming.pubsub.plugin import pubsub_addoption
 from pytest_streaming.pubsub.plugin import pubsub_sessionfinish
@@ -32,6 +34,7 @@ def pytest_addoption(parser: Parser) -> None:
     _: OptionGroup = parser.getgroup("pytest-streaming", "Streaming plugin options")
     pubsub_addoption(parser)
     pulsar_addoption(parser)
+    nats_addoption(parser)
 
 
 def pytest_sessionstart(session: Session) -> None:
@@ -63,6 +66,7 @@ def pytest_configure(config: Config) -> None:
     """
     config.addinivalue_line("markers", PubsubMarker.definition())
     config.addinivalue_line("markers", PulsarMarker.definition())
+    config.addinivalue_line("markers", NATSMarker.definition())
 
 
 @pytest.fixture(autouse=True)
@@ -76,6 +80,7 @@ def _markers(request: FixtureRequest, pytestconfig: Config) -> Generator[None, N
     markers: list[BaseMarker] = [
         PubsubMarker(config=pytestconfig, request=request),
         PulsarMarker(config=pytestconfig, request=request),
+        NATSMarker(config=pytestconfig, request=request),
     ]
 
     with ExitStack() as stack:
