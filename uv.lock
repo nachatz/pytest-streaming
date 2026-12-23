@@ -1367,7 +1367,6 @@ dependencies = [
     { name = "httpx" },
     { name = "pulsar-client" },
     { name = "pytest" },
-    { name = "types-protobuf" },
 ]
 
 [package.dev-dependencies]
@@ -1387,6 +1386,7 @@ dev = [
     { name = "pytest-timeout" },
     { name = "pytest-vcr" },
     { name = "ruff" },
+    { name = "types-protobuf" },
 ]
 
 [package.metadata]
@@ -1395,7 +1395,6 @@ requires-dist = [
     { name = "httpx", specifier = ">=0.28.1" },
     { name = "pulsar-client", specifier = ">=3.9.0" },
     { name = "pytest", specifier = ">=8.3.5" },
-    { name = "types-protobuf", specifier = ">=5.29.1.20250315" },
 ]
 
 [package.metadata.requires-dev]
@@ -1415,6 +1414,7 @@ dev = [
     { name = "pytest-timeout", specifier = ">=2.3.1" },
     { name = "pytest-vcr", specifier = ">=1.0.2" },
     { name = "ruff", specifier = ">=0.11.2" },
+    { name = "types-protobuf", specifier = ">=5.29.1.20250315" },
 ]
 
 [[package]]
