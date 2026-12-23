@@ -16,6 +16,7 @@ The following parameters are supported by the `pulsar` marker:
 ```python
 import pytest
 
+
 @pytest.mark.pulsar(topics=["test-topic-1", "test-topic-2"])
 class TestPulsar:
     def test_topic_creation(self):
@@ -26,6 +27,7 @@ class TestPulsar:
 ```python
 import pytest
 
+
 @pytest.mark.pulsar(topics=["test-topic-1", "test-topic-2"], delete_after=True)
 class TestPulsar:
     def test_topic_creation(self):
@@ -35,6 +37,7 @@ class TestPulsar:
 
 ```python
 import pytest
+
 
 @pytest.mark.pulsar(topics=["test-topic-1", "test-topic-2"], delete_after=True, service_url="pulsar://localhost:1234")
 class TestPulsar:
