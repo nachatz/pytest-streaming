@@ -7,7 +7,7 @@ services:
       PUBSUB_PROJECT_ID: pytest-streaming
       PUBSUB_EMULATOR_HOST: localhost:8432
   pulsar:
-    image: apachepulsar/pulsar:4.2.6@sha256:43180c5fd18e848e406c9da7e098898c0a092858d33d5b858bd04f2606abd8d3
+    image: apachepulsar/pulsar:5.0.2@sha256:76f97de0c6a2935f7744a9eadad4e78d17d30c8e57c6bd51712a388a70140c40
     container_name: pulsar
     ports: ['6650:6650', '8080:8080']
     environment:
