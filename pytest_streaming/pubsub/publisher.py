@@ -20,7 +20,7 @@ class GCPPublisher(pubsub_v1.PublisherClient):  # type: ignore[misc]
         if safety and not self.emulator_enabled:
             raise EnvironmentError("Pubsub required to have the emulator enabled")
 
-        self.delete_testing_topics(project_id, topics)
+        self.delete_testing_topics(project_id, topics, safety=safety)
         for topic in topics:
             topic_path = self.topic_path(project_id, topic)
 
