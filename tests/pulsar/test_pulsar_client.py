@@ -85,7 +85,9 @@ class TestPulsarClientWrapper:
 
         mocker.patch.object(pulsar_client.client, AdminClient.delete_topic.__name__, return_value=None)
 
-        mocker.patch.object(pulsar_client.client, AdminClient.get_topics.__name__, return_value=["fake"])
+        mocker.patch.object(
+            pulsar_client.client, AdminClient.get_topics.__name__, return_value=["persistent://public/default/fake"]
+        )
 
         mocker.patch.object(pulsar_client, PulsarClientWrapper._create_topic.__name__, return_value=None)
 
@@ -97,6 +99,54 @@ class TestPulsarClientWrapper:
                 for topic in topics
             ]
             pulsar_client.setup_testing_topics(topics=topic_meta)
+
+    def test_setup_testing_topics_failed_delete_partitioned(
+        self, pulsar_client: PulsarClientWrapper, mocker: MockerFixture
+    ) -> None:
+        mocker.patch.object(pulsar_client.client, AdminClient.delete_topic.__name__, return_value=None)
+
+        mocker.patch.object(
+            pulsar_client.client,
+            AdminClient.get_topics.__name__,
+            return_value=["persistent://public/default/orders-partition-0"],
+        )
+
+        create_topic_mock = mocker.patch.object(
+            pulsar_client, PulsarClientWrapper._create_topic.__name__, return_value=None
+        )
+
+        topic_meta = TopicMeta(
+            topic_name="orders", tenant=Defaults.PULSAR_TENANT.value, namespace=Defaults.PULSAR_NAMESPACE.value
+        )
+        with pytest.raises(ValueError):
+            pulsar_client.setup_testing_topics(topics=[topic_meta])
+        create_topic_mock.assert_not_called()
+
+    @pytest.mark.parametrize(
+        "found_topic",
+        [
+            "persistent://public/default/orders-dlq",
+            "persistent://public/default/new-orders",
+            "persistent://public/default/orders-partition-notes",
+            "persistent://public/default/orders-partition-0-dlq",
+        ],
+    )
+    def test_setup_testing_topics_ignores_similar_names(
+        self, pulsar_client: PulsarClientWrapper, mocker: MockerFixture, found_topic: str
+    ) -> None:
+        mocker.patch.object(pulsar_client.client, AdminClient.delete_topic.__name__, return_value=None)
+
+        mocker.patch.object(pulsar_client.client, AdminClient.get_topics.__name__, return_value=[found_topic])
+
+        create_topic_mock = mocker.patch.object(
+            pulsar_client, PulsarClientWrapper._create_topic.__name__, return_value=None
+        )
+
+        topic_meta = TopicMeta(
+            topic_name="orders", tenant=Defaults.PULSAR_TENANT.value, namespace=Defaults.PULSAR_NAMESPACE.value
+        )
+        pulsar_client.setup_testing_topics(topics=[topic_meta])
+        create_topic_mock.assert_called_once_with(topic=topic_meta)
 
     def test_delete_testing_topics(self, pulsar_client: PulsarClientWrapper, mocker: MockerFixture) -> None:
         topics = ["fake", "topics"]
