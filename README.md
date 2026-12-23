@@ -44,7 +44,7 @@ technologies
 1. [Apache Pulsar](https://pulsar.apache.org/)
 2. [Google PubSub](https://cloud.google.com/pubsub)
 3. [[Coming soon] Kafka](https://kafka.apache.org/)
-4. [[Coming soon] Nats](https://nats.io/)
+4. [NATS](https://nats.io/)
 5. [[Coming soon] Kinesis](https://aws.amazon.com/kinesis/)
 
 The only setup the user needs to take is to have these running locally (ideally via Docker). Docker compose

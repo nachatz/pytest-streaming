@@ -16,6 +16,7 @@ Detailed specifications and usage can be found here
 
 - [Pulsar](./pulsar/usage.md)
 - [Pubsub](./pubsub.md)
+- [NATS](./nats.md)
 
 &#160;
 

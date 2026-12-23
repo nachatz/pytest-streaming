@@ -26,6 +26,7 @@ nav:
     - Fixtures: usage/pulsar/fixtures.md
     - Global (integration tests): usage/pulsar/global.md
   - Pubsub: usage/pubsub.md
+  - NATS: usage/nats.md
 - Contributing:
   - Contributing: contributing/contributing.md
   - Setup: contributing/setup.md
@@ -35,6 +36,7 @@ nav:
 - Specification:
   - Pubsub: specification/pubsub.md
   - Pulsar: specification/pulsar.md
+  - NATS: specification/nats.md
 markdown_extensions:
 - pymdownx.highlight:
     anchor_linenums: true
