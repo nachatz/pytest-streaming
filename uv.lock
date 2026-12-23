@@ -1367,6 +1367,7 @@ dependencies = [
     { name = "httpx" },
     { name = "pulsar-client" },
     { name = "pytest" },
+    { name = "pytest-asyncio" },
     { name = "types-protobuf" },
 ]
 
@@ -1381,7 +1382,6 @@ dev = [
     { name = "mypy" },
     { name = "pydantic" },
     { name = "pydantic-settings" },
-    { name = "pytest-asyncio" },
     { name = "pytest-env" },
     { name = "pytest-mock" },
     { name = "pytest-timeout" },
@@ -1395,6 +1395,7 @@ requires-dist = [
     { name = "httpx", specifier = ">=0.28.1" },
     { name = "pulsar-client", specifier = ">=3.9.0" },
     { name = "pytest", specifier = ">=8.3.5" },
+    { name = "pytest-asyncio", specifier = ">=0.25.3" },
     { name = "types-protobuf", specifier = ">=5.29.1.20250315" },
 ]
 
@@ -1409,7 +1410,6 @@ dev = [
     { name = "mypy", specifier = ">=1.15.0" },
     { name = "pydantic", specifier = ">=2.11.3" },
     { name = "pydantic-settings", specifier = ">=2.9.1" },
-    { name = "pytest-asyncio", specifier = ">=0.25.3" },
     { name = "pytest-env", specifier = ">=1.1.5" },
     { name = "pytest-mock", specifier = ">=3.14.0" },
     { name = "pytest-timeout", specifier = ">=2.3.1" },
