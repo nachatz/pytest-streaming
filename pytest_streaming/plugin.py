@@ -11,6 +11,8 @@ from pytest import Session
 from pytest_streaming.abstracts.markers import BaseMarker
 from pytest_streaming.nats.markers import NATSMarker
 from pytest_streaming.nats.plugin import nats_addoption
+from pytest_streaming.nats.plugin import nats_sessionfinish
+from pytest_streaming.nats.plugin import nats_sessionstart
 from pytest_streaming.pubsub.markers import PubsubMarker
 from pytest_streaming.pubsub.plugin import pubsub_addoption
 from pytest_streaming.pubsub.plugin import pubsub_sessionfinish
@@ -45,6 +47,7 @@ def pytest_sessionstart(session: Session) -> None:
     """
     pubsub_sessionstart(session)
     pulsar_sessionstart(session)
+    nats_sessionstart(session)
 
 
 def pytest_sessionfinish(session: Session, exitstatus: int) -> None:
@@ -54,6 +57,7 @@ def pytest_sessionfinish(session: Session, exitstatus: int) -> None:
         session: pytest session object
         exitstatus: exit status of the session
     """
+    nats_sessionfinish(session)
     pulsar_sessionfinish(session)
     pubsub_sessionfinish(session)
 
