@@ -20,6 +20,9 @@ class Configuration(StrEnum):
     PULSAR_TENANT = "pytest_streaming_pulsar_tenant"
     PULSAR_NAMESPACE = "pytest_streaming_pulsar_namespace"
 
+    # NATS
+    NATS_SERVERS = "pytest_streaming_nats_servers"
+
 
 class Defaults(Enum):
     """Default values for pytest_streaming."""
@@ -35,6 +38,10 @@ class Defaults(Enum):
     PULSAR_TENANT = "public"
     PULSAR_NAMESPACE = "default"
     PULSAR_AUTO_DELETE = False
+
+    # NATS
+    NATS_SERVERS = "nats://localhost:4222"
+    NATS_AUTO_DELETE = False
 
 
 class HookConfiguration(StrEnum): ...
