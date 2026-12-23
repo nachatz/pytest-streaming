@@ -21,6 +21,8 @@ class Configuration(StrEnum):
     PULSAR_NAMESPACE = "pytest_streaming_pulsar_namespace"
 
     # NATS
+    NATS_GLOBAL_STREAMS = "pytest_streaming_nats_global_streams"
+    NATS_GLOBAL_DELETE = "pytest_streaming_nats_global_delete"
     NATS_SERVERS = "pytest_streaming_nats_servers"
 
 
