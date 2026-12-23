@@ -1,0 +1,26 @@
+name: package check
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+    - uses: jdx/mise-action@13abe502c30c1559a5c37dff303831bab82c9402 # v2
+      with:
+        cache: true
+    - name: build wheel
+      run: |-
+        uv build --wheel --out-dir "$RUNNER_TEMP/dist"
+    # Only the wheel and its runtime dependencies are installed, and -I keeps the checkout off sys.path
+    - name: import plugin from wheel
+      run: |-
+        uv run --isolated --no-project --with "$RUNNER_TEMP"/dist/*.whl python -I -c "import pytest_streaming.plugin"
