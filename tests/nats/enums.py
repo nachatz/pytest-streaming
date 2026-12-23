@@ -16,3 +16,6 @@ class NATSStreamName(StrEnum):
     MARKER_STREAM_CREATE_TWO = "pytest-streaming-nats-marker-create-stream-2"
     MARKER_STREAM_DELETE_ONE = "pytest-streaming-nats-marker-delete-stream-1"
     MARKER_STREAM_DELETE_TWO = "pytest-streaming-nats-marker-delete-stream-2"
+
+    FIXTURE_MARKER_STREAM_ONE = "pytest-streaming-nats-fixture-marker-stream-1"
+    FIXTURE_MARKER_STREAM_TWO = "pytest-streaming-nats-fixture-marker-stream-2"
