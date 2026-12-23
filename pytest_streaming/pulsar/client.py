@@ -93,7 +93,7 @@ class PulsarClientWrapper(PulsarClient):  # type: ignore[misc]
             self.client.delete_topic(topic=topic)
             found_topics = self.client.get_topics(tenant=topic.tenant, namespace=topic.namespace)
 
-            if any(topic.short in t for t in found_topics):  # pragma: no cover
+            if any(topic.matches(t) for t in found_topics):  # pragma: no cover
                 raise ValueError("Topic still exists and was not properly cleaned up prior to test run")
             self._create_topic(topic=topic)
 
