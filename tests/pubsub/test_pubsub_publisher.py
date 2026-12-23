@@ -1,5 +1,6 @@
 import pytest
 from pytest import MonkeyPatch
+from pytest_mock import MockerFixture
 
 from pytest_streaming.pubsub.publisher import GCPPublisher
 from tests.pubsub.enums import PubsubProjectId
@@ -59,3 +60,17 @@ class TestPubsubPublisher:
         monkeypatch.setenv("PUBSUB_EMULATOR_HOST", "")
         with pytest.raises(EnvironmentError):
             gcp_publisher.delete_testing_topics(project_id="test", topics=["topic1", "topic2"])
+
+    def test_emulator_disabled_topic_setup_without_safety(
+        self, gcp_publisher: GCPPublisher, monkeypatch: MonkeyPatch, mocker: MockerFixture
+    ) -> None:
+        monkeypatch.setenv("PUBSUB_EMULATOR_HOST", "")
+        delete_topic = mocker.patch.object(gcp_publisher, "delete_topic")
+        mocker.patch.object(gcp_publisher, "list_topics", return_value=[])
+        create_topic = mocker.patch.object(gcp_publisher, "create_topic")
+
+        gcp_publisher.setup_testing_topics(project_id="test", topics=["topic1"], safety=False)
+
+        topic_path = gcp_publisher.topic_path("test", "topic1")
+        delete_topic.assert_called_once_with(topic=topic_path)
+        create_topic.assert_called_once_with(name=topic_path)
