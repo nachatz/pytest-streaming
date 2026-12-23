@@ -9,6 +9,7 @@ from pytest import Parser
 from pytest import Session
 
 from pytest_streaming.abstracts.markers import BaseMarker
+from pytest_streaming.nats.fixtures import *  # noqa: F403
 from pytest_streaming.nats.markers import NATSMarker
 from pytest_streaming.nats.plugin import nats_addoption
 from pytest_streaming.nats.plugin import nats_sessionfinish
