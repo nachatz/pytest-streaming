@@ -1,9 +1,11 @@
 import pytest
 from pytest import Config
 
+from pytest_streaming.nats.client import NATSClientWrapper
 from pytest_streaming.pubsub.publisher import GCPPublisher
 from pytest_streaming.pulsar.client import AdminClient
 from pytest_streaming.pulsar.client import PulsarClientWrapper
+from tests.settings import NATSTestSettings
 from tests.settings import PulsarTestSettings
 
 pytest_plugins = ["pytester"]
@@ -21,6 +23,11 @@ def pulsar_settings() -> PulsarTestSettings:
 
 
 @pytest.fixture(scope="session")
+def nats_settings() -> NATSTestSettings:
+    return NATSTestSettings()
+
+
+@pytest.fixture(scope="session")
 def gcp_publisher() -> GCPPublisher:
     return GCPPublisher()
 
@@ -33,3 +40,8 @@ def pulsar_client(pulsar_settings: PulsarTestSettings) -> PulsarClientWrapper:
 @pytest.fixture(scope="session")
 def pulsar_admin_client(pulsar_settings: PulsarTestSettings) -> AdminClient:
     return AdminClient(base_url=pulsar_settings.admin_url)
+
+
+@pytest.fixture(scope="session")
+def nats_client(nats_settings: NATSTestSettings) -> NATSClientWrapper:
+    return NATSClientWrapper(servers=nats_settings.servers)

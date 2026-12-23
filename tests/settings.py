@@ -17,3 +17,9 @@ class PubsubTestSettings(BaseSettings):
 
     emulator_host: str = ""
     project_id: str = ""
+
+
+class NATSTestSettings(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="NATS_")
+
+    servers: str = ""
