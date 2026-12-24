@@ -1,6 +1,6 @@
 services:
   pubsub-emulator:
-    image: google/cloud-sdk:latest@sha256:6ed0726e30dad03044dd6a4a70d8a3e57b87d6a0be88c72d7d146ea2219c22a7
+    image: google/cloud-sdk:latest@sha256:294ba69f9b084ee67c41cc6ebaa26a3db58fb511077cd5a5f8c4db9834492248
     command: gcloud beta emulators pubsub start --project=pytest-streaming --host-port=0.0.0.0:8432
     ports: ['8432:8432']
     environment:
